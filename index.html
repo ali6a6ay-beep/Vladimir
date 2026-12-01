@@ -1,597 +1,344 @@
 <!DOCTYPE html>
-
 <html lang="ru">
-
 <head>
-
 <meta charset="UTF-8">
-
-<meta name="viewport" content="width=device-width, initial-scale=1">
-
-<meta name="theme-color" content="#061b14">
-
-<title>Владимир</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#070d19">
+<title>Владимир — личный помощник</title>
 
 <style>
-
-* { box-sizing: border-box; }
-
+:root {
+  --bg:#070d19;
+  --panel:#0d1729;
+  --blue:#39baff;
+  --cyan:#72e6ff;
+  --text:#edf7ff;
+  --muted:#91a8c2;
+}
+* {box-sizing:border-box}
 body {
-
-  margin: 0;
-
-  padding: 18px 14px;
-
-  min-height: 100vh;
-
-  background: #061b14;
-
-  color: #edfff4;
-
-  font-family: Arial, sans-serif;
-
+  margin:0;
+  min-height:100vh;
+  padding:22px 14px 30px;
+  color:var(--text);
+  font-family:Arial,sans-serif;
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(22,111,190,.2),transparent 42%),
+    var(--bg);
 }
-
-.app {
-
-  max-width: 520px;
-
-  margin: auto;
-
+.app {width:min(100%,720px);margin:auto}
+header {text-align:center;padding:12px 0 20px}
+.emblem {
+  width:104px;height:104px;margin:0 auto 15px;
+  border-radius:50%;display:grid;place-items:center;
+  color:#e7fbff;font-size:55px;font-weight:bold;
+  background:radial-gradient(circle at 35% 28%,#193f68,#08172d 66%);
+  border:1px solid rgba(93,214,255,.8);
+  box-shadow:0 0 25px rgba(48,183,255,.45),inset 0 0 22px rgba(46,167,255,.2);
+  text-shadow:0 0 16px #40caff;
 }
-
-header {
-
-  text-align: center;
-
-  padding: 24px 0;
-
+h1 {margin:0;font-size:32px;letter-spacing:.18em}
+.subtitle {margin-top:8px;color:var(--muted);font-size:14px}
+#status {margin-top:13px;color:var(--cyan);font-size:13px}
+.panel {
+  background:linear-gradient(160deg,#112138,#091221);
+  border:1px solid rgba(91,190,255,.18);
+  border-radius:22px;
+  box-shadow:0 14px 45px rgba(0,0,0,.24);
 }
-
-h1 {
-
-  color: #42dc91;
-
-  font-size: 34px;
-
-  letter-spacing: 6px;
-
-  margin: 0 0 8px;
-
-}
-
-.subtitle { color: #a6c9b7; }
-
-#status {
-
-  color: #42dc91;
-
-  font-size: 14px;
-
-  margin-top: 15px;
-
-}
-
-button {
-
-  border: 0;
-
-  border-radius: 16px;
-
-  padding: 15px;
-
-  font-size: 16px;
-
-  font-weight: bold;
-
-  cursor: pointer;
-
-}
-
-button:active { transform: scale(.97); }
-
-.greet {
-
-  width: 100%;
-
-  background: #35d18a;
-
-  color: #062719;
-
-}
-
-.mic-area {
-
-  text-align: center;
-
-  padding: 24px 0;
-
-}
-
+.controls {padding:18px;text-align:center;margin-bottom:16px}
+.mic-wrap {display:flex;justify-content:center;padding:12px 0 8px}
+button {font:inherit;cursor:pointer;border:0}
 .mic {
-
-  width: 100px;
-
-  height: 100px;
-
-  border-radius: 50%;
-
-  background: #35d18a;
-
-  font-size: 40px;
-
+  width:92px;height:92px;border-radius:50%;
+  color:#041322;font-size:34px;
+  background:linear-gradient(145deg,#9cf2ff,#28a9f5 65%,#1978d2);
+  box-shadow:0 0 0 8px rgba(45,170,245,.1),0 0 34px rgba(40,176,255,.48);
 }
-
-.stop {
-
-  display: block;
-
-  width: 100%;
-
-  margin-top: 14px;
-
-  background: #214b39;
-
-  color: white;
-
+.mic.listening {
+  background:linear-gradient(145deg,#d6fbff,#ff687d);
+  animation:pulse 1.25s infinite;
 }
-
+@keyframes pulse {50% {transform:scale(1.055)}}
+.hint {color:var(--muted);font-size:13px;margin:7px 0 13px}
+.secondary {
+  color:#cceeff;background:rgba(45,159,225,.12);
+  border:1px solid rgba(82,190,255,.24);
+  border-radius:12px;padding:11px 15px;
+}
 .chat {
-
-  background: #0d2b20;
-
-  border-radius: 20px;
-
-  padding: 14px;
-
-  min-height: 200px;
-
-  max-height: 350px;
-
-  overflow-y: auto;
-
-  margin: 10px 0 18px;
-
+  padding:16px;min-height:190px;
+  max-height:390px;overflow-y:auto;
 }
-
 .message {
-
-  padding: 13px;
-
-  border-radius: 14px;
-
-  margin: 10px 0;
-
-  line-height: 1.5;
-
-  overflow-wrap: anywhere;
-
+  width:fit-content;max-width:88%;
+  padding:12px 14px;margin:9px 0;
+  border-radius:16px;line-height:1.5;
+  white-space:pre-wrap;overflow-wrap:anywhere;
 }
-
 .vladimir {
-
-  background: #194331;
-
-  margin-right: 18px;
-
+  background:#142943;
+  border:1px solid rgba(90,177,235,.15);
+  border-bottom-left-radius:5px;
 }
-
 .user {
-
-  background: #176b49;
-
-  margin-left: 18px;
-
-  text-align: right;
-
+  margin-left:auto;
+  background:linear-gradient(135deg,#12649a,#174a79);
+  border-bottom-right-radius:5px;
 }
-
-.input-area {
-
-  display: flex;
-
-  gap: 8px;
-
-  margin-bottom: 20px;
-
-}
-
+.error {color:#ffd1d1;border:1px solid rgba(255,130,130,.4)}
+.composer {display:flex;gap:9px;margin-top:13px}
 input {
-
-  flex: 1;
-
-  min-width: 0;
-
-  padding: 14px;
-
-  border-radius: 14px;
-
-  border: 1px solid #39805e;
-
-  background: #102e22;
-
-  color: white;
-
-  font-size: 16px;
-
+  min-width:0;flex:1;padding:15px 16px;
+  color:var(--text);background:#0b1729;
+  border:1px solid rgba(91,190,255,.18);
+  border-radius:14px;font-size:16px;outline:none;
 }
-
 .send {
-
-  width: 55px;
-
-  background: #35d18a;
-
-  color: #062719;
-
+  width:54px;border-radius:14px;color:#041322;
+  font-size:22px;background:linear-gradient(145deg,#9cf2ff,#28a9f5);
 }
-
-.footer {
-
-  text-align: center;
-
-  color: #8fac9b;
-
-  font-size: 12px;
-
-  padding: 12px;
-
-}
-
+.bottom {display:flex;justify-content:center;margin-top:13px}
+.footer {text-align:center;color:#6f89a6;font-size:12px;padding:20px 8px 0}
+button:disabled {opacity:.55;cursor:wait}
 </style>
-
 </head>
 
 <body>
-
-<div class="app">
+<main class="app">
 
 <header>
-
+  <div class="emblem">В</div>
   <h1>ВЛАДИМИР</h1>
-
-  <div class="subtitle">Твой персональный помощник</div>
-
-  <div id="status">Готов к работе</div>
-
+  <div class="subtitle">Твой персональный AI-помощник</div>
+  <div id="status">Готов к общению</div>
 </header>
 
-<button class="greet" id="greet">
-
-  Поздороваться 💚 
-
-</button>
-
-<div class="mic-area">
-
-  <button class="mic" id="mic">🎙️ </button>
-
-  <button class="stop" id="stop">Остановить голос</button>
-
-</div>
-
-<div class="chat" id="chat">
-
-  <div class="message vladimir">
-
-    Владимир: Привет! Нажми кнопку приветствия, и мы начнём общаться.
-
+<section class="panel controls">
+  <div class="mic-wrap">
+    <button class="mic" id="mic" type="button">🎙</button>
   </div>
+  <div class="hint">
+    Нажми на микрофон и говори — или напиши сообщение ниже
+  </div>
+  <button class="secondary" id="greet" type="button">
+    Поздороваться с Владимиром
+  </button>
+</section>
 
+<section class="panel">
+  <div class="chat" id="chat" aria-live="polite">
+    <div class="message vladimir">
+      Владимир: Привет! Я на связи. Напиши мне или нажми на микрофон — начнём общаться.
+    </div>
+  </div>
+22:51
+</section>
+
+<form class="composer" id="composer">
+  <input id="message" type="text"
+    placeholder="Напиши Владимиру..." autocomplete="off">
+  <button class="send" id="send" type="submit">➤</button>
+</form>
+
+<div class="bottom">
+  <button class="secondary" id="stop" type="button">
+    Остановить голос
+  </button>
 </div>
 
-<div class="input-area">
-
-  <input id="message" placeholder="Напиши Владимиру..." autocomplete="off">
-
-  <button class="send" id="send">➤</button>
-
-</div>
-
-<div class="footer">
-
-  Владимир всегда готов к общению 💚 
-
-</div>
-
-</div>
+<div class="footer">Владимир · всегда готов помочь</div>
+</main>
 
 <script>
-
 const statusBox = document.getElementById("status");
-
 const chat = document.getElementById("chat");
-
 const input = document.getElementById("message");
+const sendButton = document.getElementById("send");
+const micButton = document.getElementById("mic");
 
 let recognition = null;
-
 let listening = false;
-
 let greeted = false;
+const history = [];
 
-function addMessage(who, text) {
-
+function addMessage(role,text,isError=false) {
   const div = document.createElement("div");
-
-  div.className = "message " + who;
-
+  div.className = "message " +
+    (role === "user" ? "user" : "vladimir") +
+    (isError ? " error" : "");
   div.textContent =
-
-    (who === "user" ? "Ты: " : "Владимир: ") + text;
-
+    (role === "user" ? "Ты: " : "Владимир: ") + text;
   chat.appendChild(div);
-
   chat.scrollTop = chat.scrollHeight;
-
 }
 
 function speak(text) {
+  if (!("speechSynthesis" in window)) return;
 
-  if (!("speechSynthesis" in window)) {
-
-    statusBox.textContent = "Озвучка не поддерживается";
-
-    return;
-
-  }
-
-  speechSynthesis.cancel();
+  window.speechSynthesis.cancel();
 
   const utterance = new SpeechSynthesisUtterance(text);
-
   utterance.lang = "ru-RU";
-
-  // Выразительная манера радиоведущего
-
-  utterance.rate = 0.96;
-
-  utterance.pitch = 0.92;
-
+  utterance.rate = 0.94;
+  utterance.pitch = 0.84;
   utterance.volume = 1;
 
-  const voices = speechSynthesis.getVoices();
-
+  const voices = window.speechSynthesis.getVoices();
   const russian = voices.filter(v =>
-
-    v.lang.toLowerCase().startsWith("ru")
-
+    v.lang && v.lang.toLowerCase().startsWith("ru")
+  );
+  const preferred = russian.find(v =>
+    /male|муж|александр|юрий/i.test(v.name)
   );
 
-  if (russian.length) {
-
-    utterance.voice = russian[0];
-
+  if (preferred || russian[0]) {
+    utterance.voice = preferred || russian[0];
   }
 
-  utterance.onstart = () => {
-
+  utterance.onstart = () =>
     statusBox.textContent = "Владимир говорит...";
-19:08
-
-
-};
-
-  utterance.onend = () => {
-
+  utterance.onend = () =>
     statusBox.textContent = "Готов к общению";
-
-  };
-
-  utterance.onerror = () => {
-
+  utterance.onerror = () =>
     statusBox.textContent = "Не удалось включить голос";
 
-  };
-
-  speechSynthesis.speak(utterance);
-
+  window.speechSynthesis.speak(utterance);
 }
 
-function answer(text) {
+async function sendMessage(text) {
+  const clean = text.trim();
+  if (!clean || sendButton.disabled) return;
 
-  const q = text.toLowerCase();
-
-  let response;
-
-  if (/привет|здравствуй|добрый день|добрый вечер/.test(q)) {
-
-    response = "Привет! Рад тебя слышать. Что сегодня будем делать?";
-
-  } else if (/как дела|как ты/.test(q)) {
-
-    response = "У меня всё отлично. Я готов работать и общаться!";
-
-  } else if (/как тебя зовут|кто ты/.test(q)) {
-
-    response = "Я Владимир, твой персональный помощник.";
-
-  } else if (/спасибо|благодарю/.test(q)) {
-
-    response = "Всегда пожалуйста! Обращайся.";
-
-  } else if (/пока|до свидания/.test(q)) {
-
-    response = "До встречи! Буду ждать нашего следующего разговора.";
-
-  } else {
-
-    response = "Я тебя услышал. Пока мои ответы ограничены. Следующим этапом подключим настоящий искусственный интеллект.";
-
-  }
-
-  addMessage("vladimir", response);
-
-  speak(response);
-
-}
-
-function sendMessage(text) {
-
-  text = text.trim();
-
-  if (!text) return;
-
-  addMessage("user", text);
-
+  addMessage("user",clean);
+  history.push({role:"user",content:clean});
   input.value = "";
 
-  answer(text);
+  sendButton.disabled = true;
+  statusBox.textContent = "Владимир думает...";
 
+  try {
+    const response = await fetch(
+      "/.netlify/functions/chat",
+      {
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({messages:history})
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "Ошибка сервера");
+    }
+
+    if (!data.reply) {
+      throw new Error("Владимир не вернул ответ");
+    }
+
+    history.push({
+      role:"assistant",
+      content:data.reply
+    });
+
+    addMessage("assistant",data.reply);
+    speak(data.reply);
+
+  } catch(error) {
+    addMessage("assistant",error.message,true);
+    statusBox.textContent = "Не удалось получить ответ";
+  } finally {
+    sendButton.disabled = false;
+    input.focus();
+  }
 }
 
-document.getElementById("greet").addEventListener("click", () => {
+document.getElementById("composer")
+.addEventListener("submit",event => {
+  event.preventDefault();
+  sendMessage(input.value);
+});
 
+document.getElementById("greet")
+.addEventListener("click",() => {
   const greeting = greeted
-
-    ? "Снова привет! Я слушаю тебя."
-
-    : "Привет! Я Владимир, твой персональный помощник. Рад тебя слышать!";
+    ? "Снова привет! Я слушаю тебя. Что обсудим?"
+    : "Привет! Я Владимир, твой персональный помощник. Рад нашему знакомству. Чем могу помочь?";
 
   greeted = true;
-
-  addMessage("vladimir", greeting);
-
+  addMessage("assistant",greeting);
   speak(greeting);
-
-});
-
-document.getElementById("send").addEventListener("click", () => {
-
-  sendMessage(input.value);
-
-});
-
-input.addEventListener("keydown", event => {
-
-  if (event.key === "Enter") {
-
-    sendMessage(input.value);
-
-  }
-
 });
 
 function startListening() {
-
   const SpeechRecognition =
-
     window.SpeechRecognition ||
-
     window.webkitSpeechRecognition;
 
   if (!SpeechRecognition) {
-
     statusBox.textContent =
-
-      "Распознавание речи не поддерживается. Используй диктовку клавиатуры iPhone.";
-
+      "Голосовой ввод не поддерживается. Можно печатать.";
     return;
-
   }
 
   if (listening && recognition) {
-
     recognition.stop();
-
     return;
-
   }
 
   recognition = new SpeechRecognition();
-
   recognition.lang = "ru-RU";
-
   recognition.continuous = false;
-
   recognition.interimResults = false;
 
   recognition.onstart = () => {
-
     listening = true;
-
+22:51
+micButton.classList.add("listening");
+    micButton.textContent = "●";
     statusBox.textContent = "Слушаю тебя...";
-
-    document.getElementById("mic").textContent = "🔴 ";
-
   };
 
   recognition.onresult = event => {
-
     const spokenText = event.results[0][0].transcript;
-
+    input.value = spokenText;
     sendMessage(spokenText);
-
   };
 
   recognition.onerror = event => {
-
     statusBox.textContent =
-
       "Ошибка микрофона: " + event.error;
-
   };
 
   recognition.onend = () => {
-
     listening = false;
-
-    document.getElementById("mic").textContent = "🎙️ ";
-
+    micButton.classList.remove("listening");
+    micButton.textContent = "🎙";
     if (statusBox.textContent === "Слушаю тебя...") {
-
       statusBox.textContent = "Готов к общению";
-
     }
-
   };
 
   try {
-
     recognition.start();
-
-  } catch (error) {
-
+  } catch(error) {
     statusBox.textContent = "Не удалось включить микрофон";
-
   }
-
 }
 
-document.getElementById("mic").addEventListener("click", startListening);
+micButton.addEventListener("click",startListening);
 
-document.getElementById("stop").addEventListener("click", () => {
-
+document.getElementById("stop")
+.addEventListener("click",() => {
   if ("speechSynthesis" in window) {
-
-    speechSynthesis.cancel();
-
+    window.speechSynthesis.cancel();
   }
-
   if (recognition && listening) {
-
     recognition.stop();
-
   }
-
   statusBox.textContent = "Голос остановлен";
-
 });
-
-if ("speechSynthesis" in window) {
-
-  speechSynthesis.getVoices();
-
-  speechSynthesis.onvoiceschanged = () => {
-
-    speechSynthesis.getVoices();
-
-  };
-
-}
-
 </script>
-
 </body>
-
 </html>
