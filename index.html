@@ -1,39 +1,96 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#020817"><title>Владимир — умный помощник</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#020817">
+<title>Владимир</title>
 <style>
-:root{color-scheme:dark;--cyan:#00eaff;--blue:#087cff;--ink:#020817;--panel:#06172d;--muted:#a9c8e8}
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#010611;color:#eef8ff;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}body{min-height:100svh;overflow-x:hidden}
-.shell{position:relative;isolation:isolate;overflow:hidden;min-height:100svh;width:min(100%,520px);margin:auto;padding:22px 20px max(24px,env(safe-area-inset-bottom));display:flex;flex-direction:column;background:radial-gradient(ellipse at 50% 44%,#092b54 0,#03162e 39%,#010611 78%)}
-.shell:before,.shell:after{content:"";position:absolute;z-index:-1;pointer-events:none;left:-25%;width:150%;height:145px;border:1px solid #00dfff88;border-radius:50%;filter:drop-shadow(0 0 10px #00bfff);transform:rotate(-9deg);bottom:21%}.shell:after{bottom:17%;height:105px;border-color:#087cff99;transform:rotate(8deg);opacity:.8}
-.top{display:flex;align-items:center;gap:11px}.brandmark{width:44px;height:44px;border:2px solid var(--cyan);border-radius:50%;display:grid;place-items:center;font-size:29px;font-weight:850;color:#5ceaff;text-shadow:0 0 13px var(--cyan);box-shadow:0 0 9px var(--cyan),inset 0 0 14px #087cff;background:radial-gradient(circle,#07528a,#03142c 72%)}.brand{font-size:17px;font-weight:750}.sub{font-size:10px;color:#9fc7ed;margin-top:2px}.topright{margin-left:auto;display:flex;align-items:center;gap:12px;font-size:12px;color:#e2f2ff}.dot{width:9px;height:9px;display:inline-block;border-radius:50%;background:#00ee83;box-shadow:0 0 9px #00ee83;margin-right:5px}.menu{border:0;background:none;color:#d5efff;font-size:25px;padding:3px 8px;cursor:pointer}
-.hero{margin:auto 0 0;display:grid;justify-items:center;text-align:center;padding:34px 0 8px}.orb{width:clamp(140px,40vw,176px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:clamp(82px,24vw,110px);font-weight:850;color:#00eaff;text-shadow:0 0 12px #00eaff,0 0 27px #087cff;background:radial-gradient(circle at 35% 28%,#22c9ff66 0,#07518a 31%,#03152c 67%,#010813 72%);border:2px solid #0de5ff;box-shadow:0 0 14px #00dfff,0 0 36px #087cffaa,inset 0 0 28px #00cfff66;position:relative}.orb:before,.orb:after{content:"";position:absolute;width:128%;height:48%;border:2px solid #00dfff;border-left-color:transparent;border-right-color:#087cff;border-radius:50%;transform:rotate(-25deg);filter:drop-shadow(0 0 7px #00cfff)}.orb:after{width:139%;height:58%;transform:rotate(25deg);opacity:.68}
-h1{font-size:23px;line-height:1.16;margin:24px 0 5px}.greeting{margin:0;color:#c7e4ff;font-size:15px}.wave{height:48px;width:min(100%,330px);display:flex;align-items:center;justify-content:center;gap:4px;margin:18px auto 8px}.wave i{width:3px;height:var(--h);border-radius:4px;background:linear-gradient(#00efff,#087cff);box-shadow:0 0 7px #00cfff}.mic{width:96px;height:96px;border-radius:50%;border:2px solid #00eaff;background:radial-gradient(circle,#0869a8,#03172e 72%);box-shadow:0 0 13px #00dfff,0 0 34px #087cff99,inset 0 0 17px #00dfff66;display:grid;place-items:center;cursor:pointer;touch-action:manipulation}.mic svg{width:42px;height:42px;fill:none;stroke:#e8fbff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.mic:active{transform:scale(.96)}.mic.listening{border-color:#ff5c8b;background:radial-gradient(circle,#a31343,#25091b);box-shadow:0 0 22px #ff286b}.status{min-height:22px;margin:13px 0 2px;color:#9edfff;font-size:12px}
-.chat{border:1px solid #087fba;border-radius:14px;background:#031329eF;padding:13px;box-shadow:0 0 19px #007bff26;margin-top:13px}#answer{min-height:56px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.45;font-size:14px}form{display:flex;gap:8px;margin-top:12px}input{flex:1;min-width:0;border:1px solid #17c9ee;border-radius:11px;background:#06182f;color:white;padding:13px;font-size:16px;outline:none}input:focus{box-shadow:0 0 0 2px #00dfff33}.send{border:1px solid #28dcff;border-radius:11px;background:linear-gradient(110deg,#087eae,#0756c9);color:white;font-weight:700;padding:0 14px;cursor:pointer}.bottom{display:flex;justify-content:space-between;gap:8px;margin-top:13px}.smallbtn{border:1px solid #126b9f;border-radius:24px;background:#061a32;color:#c9eaff;padding:10px 14px;font-size:12px;cursor:pointer}.footer{margin-top:auto;padding-top:18px;text-align:center;color:#6487a9;font-size:10px}button:disabled{opacity:.55;cursor:wait}button:focus-visible,input:focus-visible{outline:2px solid white;outline-offset:3px}
-@media(min-width:700px){.shell{min-height:900px;margin:24px auto;border:1px solid #087fba;border-radius:28px;box-shadow:0 0 38px #007bff55}.hero{padding-top:38px}.orb{width:176px}}
-@media(max-width:370px){.shell{padding-left:14px;padding-right:14px}.smallbtn{padding:9px 10px;font-size:11px}.send{padding:0 10px}}
-</style></head>
-<body><main class="shell">
-<header class="top"><div class="brandmark">В</div><div><div class="brand">Владимир</div><div class="sub">Умный помощник</div></div><div class="topright"><span><i class="dot"></i>Онлайн</span><button class="menu" id="settings" aria-label="Настройки">☰</button></div></header>
-<section class="hero"><div class="orb" aria-label="Логотип Владимир">В</div><h1>Привет!<br>Я Владимир.</h1><p class="greeting">Чем могу помочь?</p>
-<div class="wave" aria-hidden="true"><i style="--h:12px"></i><i style="--h:20px"></i><i style="--h:31px"></i><i style="--h:17px"></i><i style="--h:40px"></i><i style="--h:26px"></i><i style="--h:48px"></i><i style="--h:24px"></i><i style="--h:37px"></i><i style="--h:17px"></i><i style="--h:43px"></i><i style="--h:25px"></i><i style="--h:14px"></i></div>
-<button class="mic" id="mic" aria-label="Начать голосовой ввод"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"></rect><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M9 22h6"></path></svg></button><div class="status" id="status" aria-live="polite">Готов к общению</div></section>
-<section class="chat"><div id="answer" aria-live="polite">Я здесь. Нажми на микрофон или напиши сообщение.</div><form id="form"><input id="message" autocomplete="off" maxlength="4000" placeholder="Напиши Владимиру…" aria-label="Сообщение"><button class="send" id="send" type="submit">Отправить</button></form></section>
-<footer class="bottom"><button class="smallbtn" id="ideas">♡ Идеи</button><button class="smallbtn" id="stop">Ⅱ Остановить голос</button><button class="smallbtn" id="clear">Очистить</button></footer><div class="footer">Владимир · голосовой помощник</div>
+:root{color-scheme:dark;--cyan:#19dfff;--blue:#087cff;--ink:#020817;--muted:#a9c8e8}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#010611;color:#eef8ff;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+body{min-height:100svh}
+.shell{position:relative;isolation:isolate;overflow:hidden;min-height:100svh;width:min(100%,520px);margin:auto;padding:28px 20px max(22px,env(safe-area-inset-bottom));display:flex;flex-direction:column;background:radial-gradient(ellipse at 50% 39%,#092b54 0,#03162e 42%,#010611 80%)}
+.shell:before,.shell:after{content:"";position:absolute;z-index:-1;pointer-events:none;left:-30%;width:160%;height:130px;border:1px solid #00dfff55;border-radius:50%;filter:drop-shadow(0 0 9px #00bfff);transform:rotate(-12deg);bottom:25%}
+.shell:after{bottom:21%;height:90px;border-color:#087cff77;transform:rotate(12deg)}
+.hero{margin:auto 0 18px;display:grid;justify-items:center;text-align:center;padding:18px 0 4px}
+.orb{width:clamp(168px,48vw,205px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:clamp(100px,29vw,126px);font-weight:850;color:#00eaff;text-shadow:0 0 12px #00eaff,0 0 27px #087cff;background:radial-gradient(circle at 35% 28%,#22c9ff66 0,#07518a 31%,#03152c 67%,#010813 72%);border:2px solid #0de5ff;box-shadow:0 0 14px #00dfff,0 0 36px #087cffaa,inset 0 0 28px #00cfff66;position:relative}
+.orb:before,.orb:after{content:"";position:absolute;width:128%;height:48%;border:2px solid #00dfff;border-left-color:transparent;border-right-color:#087cff;border-radius:50%;transform:rotate(-25deg);filter:drop-shadow(0 0 7px #00cfff)}
+.orb:after{width:139%;height:58%;transform:rotate(25deg);opacity:.68}
+h1{font-size:25px;line-height:1.18;margin:30px 0 7px}
+.greeting{margin:0;color:#c7e4ff;font-size:16px}
+.mic{width:94px;height:94px;margin-top:27px;border-radius:50%;border:2px solid #00eaff;background:radial-gradient(circle,#0869a8,#03172e 72%);box-shadow:0 0 13px #00dfff,0 0 34px #087cff99,inset 0 0 17px #00dfff66;display:grid;place-items:center;cursor:pointer;touch-action:manipulation}
+.mic svg{width:40px;height:40px;fill:none;stroke:#e8fbff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.mic:active{transform:scale(.96)}
+.mic.listening{border-color:#ff5c8b;background:radial-gradient(circle,#a31343,#25091b);box-shadow:0 0 22px #ff286b}
+.status{min-height:22px;margin:14px 0 0;color:#9edfff;font-size:12px}
+.chat{width:100%;border:1px solid #087fba;border-radius:14px;background:#031329ed;padding:13px;box-shadow:0 0 19px #007bff26}
+#answer{min-height:40px;max-height:180px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.45;font-size:14px}
+form{display:flex;gap:8px;margin-top:12px}
+input{flex:1;min-width:0;border:1px solid #17c9ee;border-radius:11px;background:#06182f;color:white;padding:13px;font-size:16px;outline:none}
+input:focus{box-shadow:0 0 0 2px #00dfff33}
+.send{border:1px solid #28dcff;border-radius:11px;background:linear-gradient(110deg,#087eae,#0756c9);color:white;font-weight:700;padding:0 13px;cursor:pointer}
+.bottom{display:flex;justify-content:center;gap:14px;margin-top:15px}
+.smallbtn{min-width:116px;border:1px solid #126b9f;border-radius:24px;background:#061a32;color:#c9eaff;padding:11px 18px;font-size:13px;cursor:pointer}
+button:disabled{opacity:.55;cursor:wait}
+button:focus-visible,input:focus-visible{outline:2px solid white;outline-offset:3px}
+@media(min-width:700px){.shell{min-height:900px;margin:24px auto;border:1px solid #087fba;border-radius:28px;box-shadow:0 0 38px #007bff55}.hero{padding-top:28px}.orb{width:205px}}
+@media(max-width:370px){.shell{padding-left:14px;padding-right:14px}.smallbtn{min-width:105px;padding:10px 14px}.send{padding:0 10px}}
+</style>
+</head>
+<body>
+<main class="shell">
+<section class="hero">
+<div class="orb" aria-label="Буква В">В</div>
+<h1>Привет! Я Владимир.</h1>
+<p class="greeting">Рад тебя слышать. Чем помочь?</p>
+<button class="mic" id="mic" aria-label="Начать голосовой ввод">
+<svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"></rect><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M9 22h6"></path></svg>
+</button>
+<div class="status" id="status" aria-live="polite">Нажми на микрофон или напиши сообщение</div>
+</section>
+<section class="chat">
+<div id="answer" aria-live="polite">Я здесь и готов к разговору.</div>
+<form id="form"><input id="message" autocomplete="off" maxlength="4000" placeholder="Напиши Владимиру…" aria-label="Сообщение"><button class="send" id="send" type="submit">Отправить</button></form>
+</section>
+<footer class="bottom"><button class="smallbtn" id="menu" type="button">Меню</button><button class="smallbtn" id="settings" type="button">Настройки</button></footer>
 </main>
 <script>
-(()=>{const $=id=>document.getElementById(id),mic=$('mic'),status=$('status'),answer=$('answer'),input=$('message'),send=$('send');let recognition=null,listening=false,busy=false;
-function speak(text){if(!('speechSynthesis'in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='ru-RU';u.rate=.94;u.pitch=.9;const ru=speechSynthesis.getVoices().filter(v=>/^ru([_-]|$)/i.test(v.lang));const candidate=ru.find(v=>/male|муж/i.test(v.name));if(candidate)u.voice=candidate;speechSynthesis.speak(u)}
+(()=>{
+const $=id=>document.getElementById(id),mic=$('mic'),status=$('status'),answer=$('answer'),input=$('message'),send=$('send');
+let recognition=null,listening=false,busy=false,greeted=false;
+const history=[];
+function speak(text){if(!('speechSynthesis'in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='ru-RU';u.rate=.92;u.pitch=.88;const voices=speechSynthesis.getVoices();const ru=voices.filter(v=>/^ru([_-]|$)/i.test(v.lang));const preferred=ru.find(v=>/male|муж|александр|дмитрий/i.test(v.name));if(preferred)u.voice=preferred;speechSynthesis.speak(u)}
+function greetOnce(){if(greeted)return;greeted=true;speak('Привет! Я Владимир. Рад тебя слышать. Чем могу помочь?')}
 function setListening(on){listening=on;mic.classList.toggle('listening',on)}
-async function sendMessage(text){text=(text||'').trim();if(!text||busy)return;busy=true;send.disabled=true;status.textContent='Владимир думает…';answer.textContent='Готовлю ответ…';try{const r=await fetch('/.netlify/functions/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:text})});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||`Ошибка сервера ${r.status}`);if(!d.reply)throw new Error('Сервер вернул пустой ответ');answer.textContent=d.reply;status.textContent='Ответ готов';speak(d.reply)}catch(e){answer.textContent='Не удалось получить ответ: '+e.message;status.textContent='Проверь настройки Netlify и подключение'}finally{busy=false;send.disabled=false}}
+async function sendMessage(text){
+ text=(text||'').trim();if(!text||busy)return;
+ greetOnce();busy=true;send.disabled=true;status.textContent='Владимир думает…';answer.textContent='Готовлю ответ…';
+ try{
+  const r=await fetch('/.netlify/functions/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:text,history})});
+  const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||'Ошибка сервера '+r.status);if(!d.reply)throw new Error('Сервер вернул пустой ответ');
+  history.push({role:'user',content:text},{role:'assistant',content:d.reply});if(history.length>24)history.splice(0,history.length-24);
+  answer.textContent=d.reply;status.textContent='Ответ готов';speak(d.reply);
+ }catch(e){answer.textContent='Не удалось получить ответ: '+e.message;status.textContent='Проверь настройки Netlify и подключение'}
+ finally{busy=false;send.disabled=false}
+}
 $('form').addEventListener('submit',e=>{e.preventDefault();const text=input.value;input.value='';sendMessage(text)});
-function makeRecognition(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){status.textContent='Голосовой ввод не поддерживается этим браузером. Используй текстовое поле.';return null}const rec=new SR();rec.lang='ru-RU';rec.interimResults=false;rec.continuous=false;rec.onstart=()=>{setListening(true);status.textContent='Слушаю тебя…'};rec.onresult=e=>{const t=e.results?.[0]?.[0]?.transcript||'';if(t.trim())sendMessage(t)};rec.onerror=e=>{status.textContent=e.error==='not-allowed'?'Разреши микрофон в настройках браузера':'Ошибка микрофона: '+e.error};rec.onend=()=>{setListening(false);if(status.textContent==='Слушаю тебя…')status.textContent='Готов к общению'};return rec}
+function makeRecognition(){
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){status.textContent='Голосовой ввод не поддерживается этим браузером. Напиши сообщение ниже.';return null}
+ const rec=new SR();rec.lang='ru-RU';rec.interimResults=false;rec.continuous=false;
+ rec.onstart=()=>{greetOnce();setListening(true);status.textContent='Слушаю тебя…'};
+ rec.onresult=e=>{const t=e.results?.[0]?.[0]?.transcript||'';if(t.trim())sendMessage(t)};
+ rec.onerror=e=>{status.textContent=e.error==='not-allowed'?'Разреши доступ к микрофону в настройках браузера':'Ошибка микрофона: '+e.error};
+ rec.onend=()=>{setListening(false);if(status.textContent==='Слушаю тебя…')status.textContent='Готов к общению'};
+ return rec;
+}
 mic.addEventListener('click',()=>{if(listening){recognition?.stop();return}if(!recognition)recognition=makeRecognition();if(recognition){try{recognition.start()}catch(e){status.textContent='Подожди немного и нажми микрофон ещё раз'}}});
-$('stop').addEventListener('click',()=>{recognition?.stop();if('speechSynthesis'in window)speechSynthesis.cancel();status.textContent='Голос остановлен'});
-$('clear').addEventListener('click',()=>{answer.textContent='Экран очищен. Я готов продолжать.';input.value='';if('speechSynthesis'in window)speechSynthesis.cancel()});
-$('ideas').addEventListener('click',()=>{input.value='Предложи несколько полезных идей на сегодня.';input.focus()});
-$('settings').addEventListener('click',()=>{answer.textContent='Голосовой ввод зависит от поддержки браузером. Для работы ИИ нужен Authorization Key GigaChat в переменных Netlify. Озвучивание использует русский голос, установленный на устройстве.'});
-if(!window.isSecureContext)status.textContent='Для микрофона нужен защищённый HTTPS-сайт';})();
-</script></body></html>
+$('menu').addEventListener('click',()=>{input.value='Подскажи, чем ты можешь мне помочь.';input.focus()});
+$('settings').addEventListener('click',()=>{answer.textContent='Голосовой ввод зависит от поддержки браузера. Для ответов ИИ нужен действующий Authorization Key GigaChat в переменных Netlify. Озвучивание использует доступный русский голос устройства.';status.textContent='Настройки и информация'});
+if('speechSynthesis'in window)speechSynthesis.onvoiceschanged=()=>{};
+if(!window.isSecureContext)status.textContent='Для микрофона нужен защищённый HTTPS-сайт';
+})();
+</script>
+</body>
+</html>
