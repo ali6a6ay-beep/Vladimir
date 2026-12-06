@@ -57,38 +57,141 @@ button:focus-visible,input:focus-visible{outline:2px solid white;outline-offset:
 </main>
 <script>
 (()=>{
-const $=id=>document.getElementById(id),mic=$('mic'),status=$('status'),answer=$('answer'),input=$('message'),send=$('send');
+const $=id=>document.getElementById(id);
+const mic=$('mic'),status=$('status'),answer=$('answer'),input=$('message'),send=$('send');
 let recognition=null,listening=false,busy=false,greeted=false;
 const history=[];
-function speak(text){if(!('speechSynthesis'in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='ru-RU';u.rate=.92;u.pitch=.88;const voices=speechSynthesis.getVoices();const ru=voices.filter(v=>/^ru([_-]|$)/i.test(v.lang));const preferred=ru.find(v=>/male|муж|александр|дмитрий/i.test(v.name));if(preferred)u.voice=preferred;speechSynthesis.speak(u)}
-function greetOnce(){if(greeted)return;greeted=true;speak('Привет! Я Владимир. Рад тебя слышать. Чем могу помочь?')}
-function setListening(on){listening=on;mic.classList.toggle('listening',on)}
-async function sendMessage(text){
- text=(text||'').trim();if(!text||busy)return;
- greetOnce();busy=true;send.disabled=true;status.textContent='Владимир думает…';answer.textContent='Готовлю ответ…';
+const SpeechRecognitionAPI=window.SpeechRecognition||window.webkitSpeechRecognition;
+
+function speak(text){
+ if(!('speechSynthesis' in window)) return;
+ window.speechSynthesis.cancel();
+ const utterance=new SpeechSynthesisUtterance(text);
+ utterance.lang='ru-RU';
+ utterance.rate=.92;
+ utterance.pitch=.88;
+ const voices=window.speechSynthesis.getVoices();
+ const russian=voices.filter(v=>/^ru([_-]|$)/i.test(v.lang));
+ const preferred=russian.find(v=>/male|муж|александр|дмитрий/i.test(v.name));
+ if(preferred) utterance.voice=preferred;
+ window.speechSynthesis.speak(utterance);
+}
+function greetOnce(){
+ if(greeted)return;
+ greeted=true;
+ speak('Привет! Я Владимир. Рад тебя слышать. Чем могу помочь?');
+}
+function setListening(value){
+ listening=value;
+ mic.classList.toggle('listening',value);
+ mic.setAttribute('aria-pressed',String(value));
+}
+function showRecognitionError(code){
+ const messages={
+  'not-allowed':'Браузер не разрешил доступ к микрофону. Проверь разрешение для сайта или напиши сообщение.',
+  'service-not-allowed':'Этот браузер или его голосовой сервис не разрешает распознавание речи. На iPhone это ограничение браузера; можно продолжить общение текстом.',
+  'no-speech':'Я не услышал речь. Нажми на микрофон и попробуй ещё раз.',
+  'audio-capture':'Не удалось получить звук с микрофона. Проверь подключение и разрешения.',
+  'network':'Голосовой сервис недоступен по сети. Напиши сообщение текстом.'
+ };
+ status.textContent=messages[code]||('Голосовой ввод недоступен ('+code+'). Можно написать сообщение.');
+}
+async function sendMessage(rawText){
+ const message=String(rawText||'').trim();
+ if(!message||busy)return;
+ greetOnce();
+ busy=true;send.disabled=true;status.textContent='Владимир думает…';answer.textContent='Готовлю ответ…';
  try{
-  const r=await fetch('/.netlify/functions/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:text,history})});
-  const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||'Ошибка сервера '+r.status);if(!d.reply)throw new Error('Сервер вернул пустой ответ');
-  history.push({role:'user',content:text},{role:'assistant',content:d.reply});if(history.length>24)history.splice(0,history.length-24);
-  answer.textContent=d.reply;status.textContent='Ответ готов';speak(d.reply);
- }catch(e){answer.textContent='Не удалось получить ответ: '+e.message;status.textContent='Проверь настройки Netlify и подключение'}
- finally{busy=false;send.disabled=false}
+  const response=await fetch('/.netlify/functions/chat',{
+   method:'POST',
+   headers:{'Content-Type':'application/json','Accept':'application/json'},
+   body:JSON.stringify({message,history})
+  });
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok)throw new Error(data.error||('Ошибка сервера '+response.status));
+  if(typeof data.reply!=='string'||!data.reply.trim())throw new Error('Сервер вернул пустой ответ.');
+  history.push({role:'user',content:message},{role:'assistant',content:data.reply});
+  if(history.length>24)history.splice(0,history.length-24);
+  answer.textContent=data.reply;
+  status.textContent='Ответ готов';
+  speak(data.reply);
+ }catch(error){
+  answer.textContent='Не удалось получить ответ: '+(error.message||'ошибка соединения');
+  status.textContent='Проверь подключение и доступность сервера.';
+ }finally{
+  busy=false;send.disabled=false;
+ }
 }
-$('form').addEventListener('submit',e=>{e.preventDefault();const text=input.value;input.value='';sendMessage(text)});
-function makeRecognition(){
- const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!SR){status.textContent='Голосовой ввод не поддерживается этим браузером. Напиши сообщение ниже.';return null}
- const rec=new SR();rec.lang='ru-RU';rec.interimResults=false;rec.continuous=false;
- rec.onstart=()=>{greetOnce();setListening(true);status.textContent='Слушаю тебя…'};
- rec.onresult=e=>{const t=e.results?.[0]?.[0]?.transcript||'';if(t.trim())sendMessage(t)};
- rec.onerror=e=>{status.textContent=e.error==='not-allowed'?'Разреши доступ к микрофону в настройках браузера':'Ошибка микрофона: '+e.error};
- rec.onend=()=>{setListening(false);if(status.textContent==='Слушаю тебя…')status.textContent='Готов к общению'};
- return rec;
+$('form').addEventListener('submit',event=>{
+ event.preventDefault();
+ const text=input.value;
+ if(!text.trim())return;
+ input.value='';
+ sendMessage(text);
+});
+function createRecognition(){
+ if(!SpeechRecognitionAPI){
+  status.textContent='Голосовой ввод не поддерживается этим браузером. Напиши сообщение ниже.';
+  return null;
+ }
+ const instance=new SpeechRecognitionAPI();
+ instance.lang='ru-RU';
+ instance.interimResults=false;
+ instance.continuous=false;
+ instance.maxAlternatives=1;
+ instance.onstart=()=>{
+  greetOnce();setListening(true);status.textContent='Слушаю тебя…';
+ };
+ instance.onresult=event=>{
+  const transcript=event.results?.[0]?.[0]?.transcript||'';
+  if(transcript.trim()){
+   input.value=transcript;
+   sendMessage(transcript);
+  }
+ };
+ instance.onerror=event=>showRecognitionError(event.error||'unknown');
+ instance.onend=()=>{
+  setListening(false);
+  if(status.textContent==='Слушаю тебя…')status.textContent='Готов к общению';
+ };
+ return instance;
 }
-mic.addEventListener('click',()=>{if(listening){recognition?.stop();return}if(!recognition)recognition=makeRecognition();if(recognition){try{recognition.start()}catch(e){status.textContent='Подожди немного и нажми микрофон ещё раз'}}});
-$('menu').addEventListener('click',()=>{input.value='Подскажи, чем ты можешь мне помочь.';input.focus()});
-$('settings').addEventListener('click',()=>{answer.textContent='Голосовой ввод зависит от поддержки браузера. Для ответов ИИ нужен действующий Authorization Key GigaChat в переменных Netlify. Озвучивание использует доступный русский голос устройства.';status.textContent='Настройки и информация'});
-if('speechSynthesis'in window)speechSynthesis.onvoiceschanged=()=>{};
+mic.addEventListener('click',()=>{
+ if(listening){recognition?.stop();return;}
+ if(!window.isSecureContext){
+  status.textContent='Для микрофона нужен защищённый HTTPS-сайт.';
+  return;
+ }
+ if(!recognition)recognition=createRecognition();
+ if(recognition){
+  try{recognition.start();}
+  catch(error){status.textContent='Голосовой ввод уже запускается. Подожди секунду.';}
+ }
+});
+$('menu').addEventListener('click',()=>{
+ if(busy)return;
+ if(history.length===0&&!answer.textContent.trim())return;
+ if(window.confirm('Начать новый разговор? Текущая переписка на этой странице будет очищена.')){
+  history.length=0;answer.textContent='Новый разговор. Я здесь и готов помочь.';
+  status.textContent='Начали заново';input.value='';
+  if('speechSynthesis'in window)window.speechSynthesis.cancel();
+ }
+});
+$('settings').addEventListener('click',()=>{
+ const voiceAvailable='speechSynthesis'in window;
+ const micAvailable=Boolean(SpeechRecognitionAPI);
+ const secure=window.isSecureContext;
+ answer.textContent=[
+  'Информация о работе Владимира',
+  'Голосовой ввод: '+(micAvailable?'браузер заявляет поддержку распознавания речи':'не поддерживается этим браузером'),
+  'Озвучивание ответов: '+(voiceAvailable?'поддерживается устройством':'не поддерживается устройством'),
+  'Защищённое соединение: '+(secure?'да':'нет'),
+  '',
+  'Важно: доступность распознавания речи зависит от браузера и его голосового сервиса. Если микрофон не работает, можно продолжать общение текстом.'
+ ].join('\n');
+ status.textContent='Информация о возможностях устройства';
+});
+if('speechSynthesis'in window)window.speechSynthesis.onvoiceschanged=()=>{};
 if(!window.isSecureContext)status.textContent='Для микрофона нужен защищённый HTTPS-сайт';
 })();
 </script>
