@@ -163,7 +163,7 @@ export default async (request) => {
         'Accept': 'application/json'
       },
       body: JSON.stringify({
-        model: process.env.GIGACHAT_MODEL || 'GigaChat',
+        model: process.env.GIGACHAT_MODEL || 'GigaChat-2',
         messages,
         temperature: 0.7,
         max_tokens: 1200,
@@ -176,7 +176,7 @@ export default async (request) => {
       const apiError = String(data.message || data.error_description || data.error || data.detail || '').slice(0, 1000);
       console.error('GigaChat completion failed:', JSON.stringify({
         status: apiResponse.status,
-        model: process.env.GIGACHAT_MODEL || 'GigaChat',
+        model: process.env.GIGACHAT_MODEL || 'GigaChat-2',
         error: apiError || 'No error details returned'
       }));
       if (apiResponse.status === 404) {
