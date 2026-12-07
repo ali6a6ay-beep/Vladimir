@@ -1,5 +1,58 @@
+import https from 'node:https';
+
 let cachedToken = null;
 let tokenExpiresAt = 0;
+let cachedCaPromise = null;
+
+const GIGACHAT_ROOT_CA_URL = 'https://gu-st.ru/content/lending/russian_trusted_root_ca_pem.crt';
+
+async function getGigaChatRootCa() {
+  if (!cachedCaPromise) {
+    cachedCaPromise = (async () => {
+      const response = await fetch(GIGACHAT_ROOT_CA_URL, {
+        signal: AbortSignal.timeout(15_000),
+        headers: { 'Accept': 'application/x-pem-file, text/plain;q=0.9, */*;q=0.8' }
+      });
+      if (!response.ok) throw new Error('Не удалось получить корневой сертификат Минцифры (HTTP ' + response.status + ').');
+      const pem = await response.text();
+      if (!pem.includes('-----BEGIN CERTIFICATE-----') || !pem.includes('-----END CERTIFICATE-----')) {
+        throw new Error('Источник вернул файл неизвестного формата вместо сертификата Минцифры.');
+      }
+      return pem;
+    })().catch(error => {
+      cachedCaPromise = null;
+      throw error;
+    });
+  }
+  return cachedCaPromise;
+}
+
+async function gigaChatRequest(url, options) {
+  const ca = await getGigaChatRootCa();
+  return new Promise((resolve, reject) => {
+    const request = https.request(url, {
+      method: options.method || 'GET',
+      headers: options.headers || {},
+      ca,
+      timeout: 45_000
+    }, response => {
+      const chunks = [];
+      response.on('data', chunk => chunks.push(chunk));
+      response.on('end', () => {
+        const text = Buffer.concat(chunks).toString('utf8');
+        let data = {};
+        try { data = text ? JSON.parse(text) : {}; } catch { /* handled by caller */ }
+        resolve({ ok: response.statusCode >= 200 && response.statusCode < 300, status: response.statusCode || 0, json: async () => data });
+      });
+    });
+    request.on('timeout', () => request.destroy(new Error('GigaChat request timed out.')));
+    request.on('error', reject);
+    if (options.body !== undefined && options.body !== null) {
+      request.write(typeof options.body === 'string' ? options.body : String(options.body));
+    }
+    request.end();
+  });
+}
 
 const json = (body, status = 200) => new Response(JSON.stringify(body), {
   status,
@@ -29,7 +82,7 @@ async function getAccessToken() {
     throw new Error('В Netlify не найдены ключи GigaChat. Добавь GIGACHAT_AUTH_KEY либо проверь GIGACHAT_CLIENT_ID и GIGACHAT_CLIENT_SECRET.');
   }
 
-  const tokenResponse = await fetch('https://ngw.devices.sberbank.ru:9443/api/v2/oauth', {
+  const tokenResponse = await gigaChatRequest('https://ngw.devices.sberbank.ru:9443/api/v2/oauth', {
     method: 'POST',
     headers: {
       'Authorization': 'Basic ' + basic,
@@ -38,7 +91,6 @@ async function getAccessToken() {
       'Accept': 'application/json'
     },
     body: new URLSearchParams({ scope: process.env.GIGACHAT_SCOPE || 'GIGACHAT_API_PERS' }),
-    signal: AbortSignal.timeout(20_000)
   });
 
   const tokenData = await tokenResponse.json().catch(() => ({}));
@@ -103,7 +155,7 @@ export default async (request) => {
     ];
 
     const token = await getAccessToken();
-    const apiResponse = await fetch('https://api.giga.chat/v1/chat/completions', {
+    const apiResponse = await gigaChatRequest('https://api.giga.chat/v1/chat/completions', {
       method: 'POST',
       headers: {
         'Authorization': 'Bearer ' + token,
@@ -117,7 +169,6 @@ export default async (request) => {
         max_tokens: 1200,
         stream: false
       }),
-      signal: AbortSignal.timeout(45_000)
     });
 
     const data = await apiResponse.json().catch(() => ({}));
