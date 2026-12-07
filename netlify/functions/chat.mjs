@@ -173,12 +173,40 @@ export default async (request) => {
 
     const data = await apiResponse.json().catch(() => ({}));
     if (!apiResponse.ok) {
-      console.error('GigaChat completion failed with HTTP status:', apiResponse.status);
+      const apiError = String(data.message || data.error_description || data.error || data.detail || '').slice(0, 1000);
+      console.error('GigaChat completion failed:', JSON.stringify({
+        status: apiResponse.status,
+        model: process.env.GIGACHAT_MODEL || 'GigaChat',
+        error: apiError || 'No error details returned'
+      }));
+      if (apiResponse.status === 404) {
+        try {
+          const modelsResponse = await gigaChatRequest('https://api.giga.chat/v1/models', {
+            method: 'GET',
+            headers: {
+              'Authorization': 'Bearer ' + token,
+              'Accept': 'application/json',
+              'User-Agent': 'VladimirAssistant/1.0'
+            }
+          });
+          const modelsData = await modelsResponse.json().catch(() => ({}));
+          const modelIds = Array.isArray(modelsData.data)
+            ? modelsData.data.map(item => item.id).filter(Boolean).slice(0, 30)
+            : [];
+          console.error('GigaChat model catalog diagnostic:', JSON.stringify({
+            status: modelsResponse.status,
+            modelIds,
+            error: String(modelsData.message || modelsData.error || '').slice(0, 500)
+          }));
+        } catch (diagnosticError) {
+          console.error('GigaChat model catalog diagnostic failed:', diagnosticError?.name || 'Error');
+        }
+      }
       if (apiResponse.status === 401) {
         cachedToken = null;
         tokenExpiresAt = 0;
       }
-      return json({ error: 'Ошибка GigaChat (HTTP ' + apiResponse.status + '). Проверь доступ к модели и настройки проекта.' }, 502);
+      return json({ error: 'Ошибка GigaChat (HTTP ' + apiResponse.status + '). Сервер получил отказ API; проверяем адрес метода и доступную модель.' }, 502);
     }
 
     const reply = data.choices?.[0]?.message?.content;
