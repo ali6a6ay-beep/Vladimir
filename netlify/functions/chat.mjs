@@ -76,7 +76,6 @@ async function getAccessToken() {
   } else if (clientId && clientSecret) {
     basic = Buffer.from(clientId.trim() + ':' + clientSecret.trim()).toString('base64');
   } else if (clientId && !clientSecret) {
-    // Compatibility with installations that stored the complete Authorization Key here.
     basic = clientId.trim();
   } else {
     throw new Error('В Netlify не найдены ключи GigaChat. Добавь GIGACHAT_AUTH_KEY либо проверь GIGACHAT_CLIENT_ID и GIGACHAT_CLIENT_SECRET.');
@@ -139,7 +138,7 @@ export default async (request) => {
     if (message.length > 4000) return json({ error: 'Сообщение слишком длинное (максимум 4000 символов).' }, 413);
 
     const history = Array.isArray(body.history)
-      ? body.history.slice(-12).filter(item =>
+      ? body.history.filter(item =>
           item && (item.role === 'user' || item.role === 'assistant') &&
           typeof item.content === 'string' && item.content.trim()
         ).map(item => ({
@@ -148,9 +147,17 @@ export default async (request) => {
         }))
       : [];
 
+    // The browser persists the just-submitted message before making this request.
+    // Remove that trailing copy so the current message is included exactly once.
+    const lastHistoryItem = history[history.length - 1];
+    if (lastHistoryItem?.role === 'user' && lastHistoryItem.content === message) {
+      history.pop();
+    }
+
+    // Keep at most 11 previous turns plus the current message (12 conversation messages total).
     const messages = [
       { role: 'system', content: SYSTEM_PROMPT },
-      ...history,
+      ...history.slice(-11),
       { role: 'user', content: message }
     ];
 
