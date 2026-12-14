@@ -2,6 +2,8 @@
 
 ## Что это
 
+Карта того, какие публичные приёмы OpenAI, Anthropic, Google и Promptfoo мы применили: [vladimir-prompt-architecture-map.md](../../docs/experiments/vladimir-prompt-architecture-map.md).
+
 Локальный стенд на базе открытого Promptfoo (MIT). Он сравнивает семь вариантов системной инструкции на одном и том же GigaChat, сохраняет ответы и позволяет вручную оценивать результаты. Promptfoo — бесплатный open-source инструмент; сами запросы к GigaChat могут расходовать лимит/пакет API. Поэтому первый запуск — только короткий прогон на 15 запросов. Полный прогон — 140 запросов и запускается отдельно.
 
 Официально Promptfoo поддерживает локальные оценки, сравнение нескольких prompt-профилей и пользовательские JavaScript-провайдеры: https://www.promptfoo.dev/docs/ . Лицензия MIT: https://github.com/promptfoo/promptfoo .
