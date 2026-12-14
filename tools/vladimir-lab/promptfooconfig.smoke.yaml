@@ -1,0 +1,13 @@
+description: "Vladimir intelligence lab — free/local prompt comparison"
+prompts:
+  - file://prompts/P0-baseline.txt
+  - file://prompts/P4-hybrid.txt
+  - file://prompts/P5-safety-reviewer.txt
+providers:
+  - id: file://gigachat-provider.mjs
+    label: GigaChat-2 (existing project connection)
+    config:
+      model: GigaChat-2
+      temperature: 0.3
+      max_tokens: 900
+tests: file://tests-smoke.yaml
