@@ -34,4 +34,3 @@ jobs:
           npx --yes promptfoo@latest validate config -c tools/vladimir-lab/promptfooconfig.full.yaml
           npx --yes promptfoo@latest validate config -c tools/vladimir-lab/promptfooconfig.gemini-free-smoke.yaml
           npx --yes promptfoo@latest validate config -c tools/vladimir-lab/promptfooconfig.ollama-local.yaml
-          npx --yes promptfoo@latest validate config -c tools/vladimir-lab/promptfooconfig.ollama-stronger.yaml
