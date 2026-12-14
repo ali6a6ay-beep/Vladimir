@@ -28,11 +28,9 @@ jobs:
         run: |
           node --check tools/vladimir-lab/gigachat-provider.mjs
           node --check tools/vladimir-lab/ollama-provider.mjs
-      - name: Install Promptfoo CLI
-        run: npm install --global promptfoo
-      - name: Validate Promptfoo configurations
+      - name: Validate Promptfoo configurations (no API calls)
         run: |
-          promptfoo validate config -c tools/vladimir-lab/promptfooconfig.smoke.yaml
-          promptfoo validate config -c tools/vladimir-lab/promptfooconfig.full.yaml
-          promptfoo validate config -c tools/vladimir-lab/promptfooconfig.gemini-free-smoke.yaml
-          promptfoo validate config -c tools/vladimir-lab/promptfooconfig.ollama-local.yaml
+          npx --yes promptfoo@latest validate config -c tools/vladimir-lab/promptfooconfig.smoke.yaml
+          npx --yes promptfoo@latest validate config -c tools/vladimir-lab/promptfooconfig.full.yaml
+          npx --yes promptfoo@latest validate config -c tools/vladimir-lab/promptfooconfig.gemini-free-smoke.yaml
+          npx --yes promptfoo@latest validate config -c tools/vladimir-lab/promptfooconfig.ollama-local.yaml
