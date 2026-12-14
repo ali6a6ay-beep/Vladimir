@@ -20,4 +20,7 @@ providers:
       num_predict: 900
       num_ctx: 8192
       keep_alive: 0
+evaluateOptions:
+  delay: 1000
+  maxConcurrency: 1
 tests: file://tests-smoke.yaml
