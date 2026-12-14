@@ -4,7 +4,7 @@ export default class OllamaLocalProvider {
     this.config = options.config || {};
   }
 
-  id() { return this.providerId; }
+  id() { return this.providerId + ':' + (this.config.model || process.env.OLLAMA_MODEL || 'qwen3.5:2b'); }
 
   async callApi(prompt) {
     try {
