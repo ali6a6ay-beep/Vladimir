@@ -5,15 +5,12 @@ if (-not (Get-Command ollama -ErrorAction SilentlyContinue)) {
 }
 $models = @(ollama list)
 if (($models -join "`n") -notmatch "qwen3.5:0.8b") {
-  Write-Host "Сначала скачай модель: ollama pull qwen3.5:0.8b" -ForegroundColor Yellow
+  Write-Host "Сначала скачай только лёгкую модель: ollama pull qwen3.5:0.8b" -ForegroundColor Yellow
   exit 1
 }
-if (($models -join "`n") -notmatch "qwen3.5:2b") {
-  Write-Host "Сначала скачай модель: ollama pull qwen3.5:2b" -ForegroundColor Yellow
-  exit 1
-}
-Write-Host "Локальный тест: 3 профиля x 5 кейсов x 2 модели = до 30 запросов. Облачные API не используются." -ForegroundColor Green
-Write-Host "Первые ответы могут быть медленными; модели будут запускаться последовательно."
+Write-Host "Локальный smoke-тест: 3 профиля x 5 кейсов = до 15 запросов, без облачных API." -ForegroundColor Green
+Write-Host "Используется компактная модель 0.8B. Даже она может работать медленно на ноутбуке с 4 GB RAM."
+Write-Host "Если Windows начинает тормозить или активно использовать файл подкачки, останови тест."
 npx promptfoo@latest validate config -c promptfooconfig.ollama-local.yaml
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 npx promptfoo@latest eval -c promptfooconfig.ollama-local.yaml -j 1
