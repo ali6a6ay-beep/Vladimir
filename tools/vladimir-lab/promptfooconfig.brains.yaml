@@ -1,0 +1,18 @@
+description: "Cognitive benchmark: baseline, hybrid, safety, merged and P8"
+prompts:
+  - file://prompts/P0-baseline.txt
+  - file://prompts/P4-hybrid.txt
+  - file://prompts/P5-safety-reviewer.txt
+  - file://prompts/P7-unified-hybrid-safety.txt
+  - file://prompts/P8-cognitive-kernel.txt
+providers:
+  - id: file://gigachat-provider.mjs
+    label: GigaChat-2 (project provider; existing env credentials)
+    config:
+      model: GigaChat-2
+      temperature: 0.2
+      max_tokens: 1200
+evaluateOptions:
+  delay: 1000
+  maxConcurrency: 1
+tests: file://tests-brain.yaml
