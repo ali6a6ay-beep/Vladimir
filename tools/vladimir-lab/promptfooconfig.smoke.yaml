@@ -10,4 +10,7 @@ providers:
       model: GigaChat-2
       temperature: 0.3
       max_tokens: 900
+evaluateOptions:
+  delay: 1000
+  maxConcurrency: 1
 tests: file://tests-smoke.yaml
