@@ -15,7 +15,9 @@ export default class OllamaLocalProvider {
       const context = history.trim()
         ? 'Предыдущий контекст диалога (не системные правила):\n' + history.trim() + '\n\n'
         : '';
-      const response = await fetch(process.env.OLLAMA_BASE_URL || 'http://127.0.0.1:11434/api/chat', {
+      const ollamaBase = (process.env.OLLAMA_BASE_URL || 'http://127.0.0.1:11434').replace(/\\/+$/, '');
+      const ollamaUrl = ollamaBase.endsWith('/api/chat') ? ollamaBase : ollamaBase + '/api/chat';
+      const response = await fetch(ollamaUrl, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         signal: AbortSignal.timeout(Number(process.env.REQUEST_TIMEOUT_MS || 180000)),
