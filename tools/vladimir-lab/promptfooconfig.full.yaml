@@ -1,0 +1,17 @@
+description: "Vladimir intelligence lab — full prompt profile benchmark"
+prompts:
+  - file://prompts/P0-baseline.txt
+  - file://prompts/P1-structured-executor.txt
+  - file://prompts/P2-contextual-companion.txt
+  - file://prompts/P3-system-coordinator.txt
+  - file://prompts/P4-hybrid.txt
+  - file://prompts/P5-safety-reviewer.txt
+  - file://prompts/P6-concise-fast.txt
+providers:
+  - id: file://gigachat-provider.mjs
+    label: GigaChat-2 (existing project connection)
+    config:
+      model: GigaChat-2
+      temperature: 0.3
+      max_tokens: 900
+tests: file://tests-full.yaml
