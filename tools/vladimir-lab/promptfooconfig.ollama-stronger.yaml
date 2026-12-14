@@ -1,0 +1,23 @@
+description: "Vladimir lab — larger local Ollama models (hardware permitting)"
+prompts:
+  - file://prompts/P0-baseline.txt
+  - file://prompts/P4-hybrid.txt
+  - file://prompts/P5-safety-reviewer.txt
+providers:
+  - id: file://ollama-provider.mjs
+    label: Qwen 3.5 4B (local)
+    config:
+      model: qwen3.5:4b
+      temperature: 0.3
+      num_predict: 900
+      num_ctx: 8192
+      keep_alive: 0
+  - id: file://ollama-provider.mjs
+    label: Gemma 4 E2B (local)
+    config:
+      model: gemma4:e2b
+      temperature: 0.3
+      num_predict: 900
+      num_ctx: 8192
+      keep_alive: 0
+tests: file://tests-smoke.yaml
