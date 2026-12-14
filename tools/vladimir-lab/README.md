@@ -113,3 +113,7 @@ Promptfoo сохраняет ответы локально в своей баз�
 - Короткий прогон: `npx promptfoo@latest eval -c promptfooconfig.smoke.yaml`
 - Полный прогон: `npx promptfoo@latest eval -c promptfooconfig.full.yaml`
 - Отчёт: `npx promptfoo@latest view`
+
+
+## P8 cognitive kernel
+P8 adds task routing, context tracking, evidence calibration, safe tool use, prompt-injection resistance and continuation from confirmed state. It changes instructions, not model weights. The experimental chat function now uses this kernel. Five profiles (P0/P4/P5/P7/P8) are compared on 35 synthetic cases, up to 175 GigaChat calls. Offline validation: `node tools/vladimir-lab/validate-cognitive-kernel.mjs`. Real model scores must wait for an actual API run.
