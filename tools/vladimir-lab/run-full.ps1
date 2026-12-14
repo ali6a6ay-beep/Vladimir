@@ -7,6 +7,8 @@ Write-Host "ПОЛНЫЙ тест: 7 профилей x 20 кейсов = до 1
 Write-Host "Это может израсходовать заметную часть доступной квоты/пакета."
 $answer = Read-Host "Для подтверждения введи FULL"
 if ($answer -ne "FULL") { Write-Host "Запуск отменён."; exit 0 }
+npx promptfoo@latest validate config -c promptfooconfig.full.yaml
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 npx promptfoo@latest eval -c promptfooconfig.full.yaml -j 1
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 npx promptfoo@latest view
