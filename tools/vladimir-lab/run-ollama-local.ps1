@@ -14,6 +14,8 @@ if (($models -join "`n") -notmatch "qwen3.5:2b") {
 }
 Write-Host "Локальный тест: 3 профиля x 5 кейсов x 2 модели = до 30 запросов. Облачные API не используются." -ForegroundColor Green
 Write-Host "Первые ответы могут быть медленными; модели будут запускаться последовательно."
+npx promptfoo@latest validate config -c promptfooconfig.ollama-local.yaml
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 npx promptfoo@latest eval -c promptfooconfig.ollama-local.yaml -j 1
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 npx promptfoo@latest view
