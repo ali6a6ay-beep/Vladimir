@@ -28,6 +28,16 @@ $env:GIGACHAT_AUTH_KEY = "ТВОЙ_КЛЮЧ_АВТОРИЗАЦИИ"
 
 Если проект использует Client ID/Secret вместо Authorization Key, установи обе переменные `GIGACHAT_CLIENT_ID` и `GIGACHAT_CLIENT_SECRET`. Не отправляй секреты в чат и не вставляй их в скриншоты.
 
+## Запуск одной командой (Windows PowerShell)
+
+После установки Node.js и установки Promptfoo при первом запуске можно использовать готовые сценарии:
+- `./run-smoke.ps1` — короткий GigaChat тест, с подтверждением перед запросами.
+- `./run-full.ps1` — полный тест, потребует ввести `FULL` перед 140 запросами.
+- `./run-gemini-free-smoke.ps1` — Gemini free-tier тест, с предупреждением о данных и подтверждением.
+- `./run-ollama-local.ps1` — локальный тест без облачных API.
+
+Если Windows блокирует запуск скриптов, в текущем окне PowerShell можно разрешить только эту сессию командой `Set-ExecutionPolicy -Scope Process Bypass`. Это не меняет постоянную политику Windows.
+
 ## Короткий запуск
 
 ```powershell
@@ -35,7 +45,7 @@ npx promptfoo@latest eval -c promptfooconfig.smoke.yaml
 npx promptfoo@latest view
 ```
 
-Короткий запуск сравнивает P0, P4 и P5 на пяти разных кейсах — всего 15 обращений к GigaChat.
+Короткий запуск сравнивает P0, P4 и P5 на пяти разных кейсах — всего до 15 обращений к GigaChat.
 
 ## Полностью локальный тест без облачных API
 
