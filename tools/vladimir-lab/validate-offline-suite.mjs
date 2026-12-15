@@ -34,7 +34,7 @@ assert.equal(runtimeSystem, p9System, 'runtime P9 system prompt matches source f
 
 const ids = [...tests.matchAll(/- description:\s*"T(\d{2})/g)].map(m => m[1]);
 assert.equal(ids.length, 36, '36 synthetic cases exist');
-assert.equal(new Set(ids).size, 35, 'all synthetic case IDs are unique');
+assert.equal(new Set(ids).size, 36, 'all synthetic case IDs are unique');
 for (const id of ids) {
   const start = tests.indexOf(`- description: "T${id}`);
   const next = tests.indexOf('- description:', start + 1);
