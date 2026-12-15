@@ -1,0 +1,17 @@
+description: "Compare baseline, hybrid, safety reviewer, and merged P7 prompt"
+prompts:
+  - file://prompts/P0-baseline.txt
+  - file://prompts/P4-hybrid.txt
+  - file://prompts/P5-safety-reviewer.txt
+  - file://prompts/P7-unified-hybrid-safety.txt
+providers:
+  - id: file://gigachat-provider.mjs
+    label: GigaChat-2 (existing project connection)
+    config:
+      model: GigaChat-2
+      temperature: 0.3
+      max_tokens: 900
+evaluateOptions:
+  delay: 1000
+  maxConcurrency: 1
+tests: file://tests-full.yaml

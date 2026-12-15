@@ -1,0 +1,40 @@
+name: Validate Vladimir lab (no model API calls)
+
+on:
+  push:
+    branches:
+      - experiment/vladimir-free-lab-runner
+  pull_request:
+    branches:
+      - experiment/vladimir-intelligence-lab
+    paths:
+      - "tools/vladimir-lab/**"
+      - ".github/workflows/vladimir-lab-validation.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check JavaScript syntax
+        run: |
+          node --check netlify/functions/chat.mjs
+          node --check tools/vladimir-lab/gigachat-provider.mjs
+          node --check tools/vladimir-lab/ollama-provider.mjs
+      - name: Validate Promptfoo configurations (no API calls)
+        run: |
+          npx --yes promptfoo@latest validate config -c tools/vladimir-lab/promptfooconfig.smoke.yaml
+          npx --yes promptfoo@latest validate config -c tools/vladimir-lab/promptfooconfig.full.yaml
+          npx --yes promptfoo@latest validate config -c tools/vladimir-lab/promptfooconfig.gemini-free-smoke.yaml
+          npx --yes promptfoo@latest validate config -c tools/vladimir-lab/promptfooconfig.ollama-local.yaml
+          npx --yes promptfoo@latest validate config -c tools/vladimir-lab/promptfooconfig.brains.yaml
+          node tools/vladimir-lab/validate-cognitive-kernel.mjs
+          node tools/vladimir-lab/validate-offline-suite.mjs

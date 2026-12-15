@@ -1,0 +1,18 @@
+description: "Vladimir lab — tiny local Ollama smoke test (4 GB RAM cautious profile)"
+prompts:
+  - file://prompts/P0-baseline.txt
+  - file://prompts/P4-hybrid.txt
+  - file://prompts/P5-safety-reviewer.txt
+providers:
+  - id: file://ollama-provider.mjs
+    label: Qwen 3.5 0.8B (local, lightweight)
+    config:
+      model: qwen3.5:0.8b
+      temperature: 0.3
+      num_predict: 350
+      num_ctx: 4096
+      keep_alive: 0
+evaluateOptions:
+  delay: 1000
+  maxConcurrency: 1
+tests: file://tests-smoke.yaml

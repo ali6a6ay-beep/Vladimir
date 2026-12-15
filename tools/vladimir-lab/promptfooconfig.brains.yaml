@@ -1,0 +1,23 @@
+description: "Unified benchmark: nine source profiles P0-P8 versus consolidated P9"
+prompts:
+  - file://prompts/P0-baseline.txt
+  - file://prompts/P1-structured-executor.txt
+  - file://prompts/P2-contextual-companion.txt
+  - file://prompts/P3-system-coordinator.txt
+  - file://prompts/P4-hybrid.txt
+  - file://prompts/P5-safety-reviewer.txt
+  - file://prompts/P6-concise-fast.txt
+  - file://prompts/P7-unified-hybrid-safety.txt
+  - file://prompts/P8-cognitive-kernel.txt
+  - file://prompts/P9-unified-best.txt
+providers:
+  - id: file://gigachat-provider.mjs
+    label: GigaChat-2 (project provider; existing env credentials)
+    config:
+      model: GigaChat-2
+      temperature: 0.2
+      max_tokens: 1200
+evaluateOptions:
+  delay: 1000
+  maxConcurrency: 1
+tests: file://tests-brain.yaml
