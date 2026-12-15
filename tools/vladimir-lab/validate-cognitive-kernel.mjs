@@ -21,5 +21,5 @@ const profiles = ['P0-baseline','P1-structured-executor','P2-contextual-companio
 for (const name of profiles) assert.ok(config.includes('prompts/' + name + '.txt'), 'missing source profile ' + name);
 assert.ok(config.includes('prompts/P9-unified-best.txt'), 'missing final P9');
 const count = (tests.match(/- description:/g) || []).length;
-assert.equal(count, 35, 'expected 35 synthetic test cases');
-console.log('P9 structural validation passed: 9 source profiles + consolidated P9; 35 synthetic cases; up to 350 model calls. No model API calls were made.');
+assert.equal(count, 36, 'expected 36 synthetic test cases');
+console.log('P9 structural validation passed: 9 source profiles + consolidated P9; 36 synthetic cases; up to 360 model calls. No model API calls were made.');
