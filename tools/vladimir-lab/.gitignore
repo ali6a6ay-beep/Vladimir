@@ -1,0 +1,6 @@
+.env
+.env.*
+!.env.example
+promptfoo.db
+promptfoo.db-journal
+.promptfoo/
