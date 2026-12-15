@@ -37,3 +37,4 @@ jobs:
           npx --yes promptfoo@latest validate config -c tools/vladimir-lab/promptfooconfig.ollama-local.yaml
           npx --yes promptfoo@latest validate config -c tools/vladimir-lab/promptfooconfig.brains.yaml
           node tools/vladimir-lab/validate-cognitive-kernel.mjs
+          node tools/vladimir-lab/validate-offline-suite.mjs
