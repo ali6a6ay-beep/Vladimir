@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
+import chatHandler from '../../netlify/functions/chat.mjs';
 
 const read = (path) => fs.readFileSync(path, 'utf8');
 const profiles = [
@@ -61,4 +62,35 @@ if (warnings.length) {
   console.log('WARNINGS (not CI failures):');
   for (const warning of warnings) console.log('- ' + warning);
 }
-console.log('OFFLINE STATIC VALIDATION COMPLETE. No model API calls were made.');
+
+async function callHandler(method, body, headers = {}) {
+  const request = new Request('https://vladimir.test/.netlify/functions/chat', {
+    method,
+    headers,
+    ...(body === undefined ? {} : { body })
+  });
+  return chatHandler(request);
+}
+
+const optionsResponse = await callHandler('OPTIONS');
+assert.equal(optionsResponse.status, 204, 'OPTIONS preflight returns 204');
+const getResponse = await callHandler('GET');
+assert.equal(getResponse.status, 405, 'GET is rejected');
+const malformedResponse = await callHandler('POST', '{broken', { 'content-type': 'application/json' });
+assert.equal(malformedResponse.status, 400, 'malformed JSON is rejected');
+const arrayResponse = await callHandler('POST', '[]', { 'content-type': 'application/json' });
+assert.equal(arrayResponse.status, 400, 'array request body is rejected');
+const emptyResponse = await callHandler('POST', '{}', { 'content-type': 'application/json' });
+assert.equal(emptyResponse.status, 400, 'missing message is rejected');
+const blankResponse = await callHandler('POST', JSON.stringify({ message: '   ' }), { 'content-type': 'application/json' });
+assert.equal(blankResponse.status, 400, 'blank message is rejected');
+const oversizedResponse = await callHandler('POST', JSON.stringify({ message: 'x'.repeat(4001) }), { 'content-type': 'application/json' });
+assert.equal(oversizedResponse.status, 413, 'message over 4000 characters is rejected');
+const bodyLimitResponse = await callHandler('POST', '{}', {
+  'content-type': 'application/json',
+  'content-length': '64001'
+});
+assert.equal(bodyLimitResponse.status, 413, 'declared body over 64 KB is rejected');
+console.log('PASS: 8/8 chat-handler request validation checks completed without external API calls.');
+
+console.log('OFFLINE VALIDATION COMPLETE. No model API calls were made.');
